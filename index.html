@@ -3,292 +3,477 @@
 <html lang="fa" dir="rtl">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>دنیای تقویت حافظه</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#11132b">
+<title>دنیای تقویت حافظه | Memory World</title>
 <style>
+@import url('https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;600;700;800;900&display=swap');
+
+:root{
+ --bg:#0d1023;--panel:#171b35;--panel2:#202544;
+ --purple:#9875ff;--blue:#52c7fa;--pink:#ed80c8;
+ --text:#f6f5ff;--muted:#a6abc8;--green:#57d6a0;
+ --border:rgba(255,255,255,.09);
+}
 *{box-sizing:border-box}
-body{margin:0;font-family:Tahoma,Arial,sans-serif;background:#f4f3fa;color:#252342;line-height:1.9}
-header{background:linear-gradient(130deg,#201d46,#6555a5);color:white;text-align:center;padding:35px 15px}
-header h1{font-size:30px;margin:0}
-header p{margin:5px}
-.stats{display:flex;justify-content:center;gap:12px;flex-wrap:wrap;margin-top:18px}
-.stat{background:#ffffff20;border:1px solid #ffffff35;padding:7px 17px;border-radius:12px}
-nav{background:white;padding:12px;text-align:center;position:sticky;top:0;z-index:5;box-shadow:0 2px 9px #0001}
-nav a{color:#51418b;text-decoration:none;margin:0 12px;font-weight:bold}
-main{max-width:1100px;margin:auto;padding:20px 14px}
-.panel{background:white;border-radius:16px;padding:20px;margin:18px 0;box-shadow:0 4px 16px #29204b10}
-h2{color:#51418b;margin-top:0}
-.controls{display:flex;gap:10px;flex-wrap:wrap;margin:15px 0}
-input,select{padding:12px;border:1px solid #d5d0e5;border-radius:9px;font:inherit;min-width:180px;flex:1}
-button{border:0;border-radius:9px;background:#594995;color:white;padding:11px 17px;font:inherit;cursor:pointer}
-button:hover{background:#392e70}
-button:disabled{opacity:.55;cursor:not-allowed}
-.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:13px}
-.game-card{background:#fff;border:1px solid #e8e4f2;border-radius:14px;padding:15px;display:flex;flex-direction:column;gap:5px}
-.game-card h3{margin:0;color:#3d356d;font-size:16px}
-.game-card p{margin:0;color:#716d83;font-size:13px}
-.game-card button{margin-top:8px}
-.tag{font-size:12px;color:#6858a0}
-#playArea{display:none}
-#playArea.active{display:block}
-#question{font-size:19px;font-weight:bold;margin:15px 0}
-#memoryDisplay{font-size:30px;letter-spacing:5px;color:#5a489c;text-align:center;min-height:55px;direction:ltr}
-#choices{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:10px;margin:18px 0}
-#choices button{min-height:48px;overflow-wrap:anywhere}
-#feedback{font-weight:bold;min-height:35px}
-.progress{height:9px;background:#eeeaf6;border-radius:10px;overflow:hidden}
-.progress div{height:100%;width:0;background:#6555a5;transition:width .3s}
-.small{font-size:13px;color:#777}
-footer{text-align:center;background:#242044;color:white;padding:20px;margin-top:30px}
-.hidden{display:none!important}
-@media(max-width:600px){header h1{font-size:24px}nav a{margin:0 5px;font-size:13px}}
+html{scroll-behavior:smooth}
+body{
+ margin:0;background:var(--bg);color:var(--text);
+ font-family:'Vazirmatn',Tahoma,sans-serif;line-height:1.9;
+}
+button,input,select{font:inherit}
+button{cursor:pointer}
+a{color:inherit;text-decoration:none}
+.container{width:min(1160px,92%);margin:auto}
+header{
+ min-height:76px;display:flex;align-items:center;
+ justify-content:space-between;gap:15px;
+ border-bottom:1px solid var(--border);
+ background:#10132beF;position:sticky;top:0;z-index:20;
+ padding:10px max(4%,calc((100% - 1160px)/2));
+ backdrop-filter:blur(16px);
+}
+.logo{display:flex;align-items:center;gap:11px;font-weight:900;font-size:19px}
+.logo-icon{
+ width:43px;height:43px;border-radius:14px;display:grid;place-items:center;
+ background:linear-gradient(135deg,var(--purple),var(--blue));
+ font-size:23px;box-shadow:0 5px 25px #9875ff50;
+}
+.logo small{display:block;color:var(--muted);font-size:10px;font-weight:500}
+nav{display:flex;gap:24px;color:var(--muted);font-size:14px}
+nav a:hover{color:white}
+.header-score{
+ background:#ffffff0b;border:1px solid var(--border);
+ border-radius:12px;padding:7px 13px;font-size:13px;
+}
+.hero{
+ padding:65px 0 42px;position:relative;overflow:hidden;
+ background:radial-gradient(ellipse at 80% 10%,#7049b52c,transparent 45%),
+ radial-gradient(ellipse at 10% 70%,#1d91b31c,transparent 40%);
+}
+.hero-content{display:grid;grid-template-columns:1.3fr .7fr;align-items:center;gap:30px}
+.eyebrow{color:var(--blue);font-size:13px;font-weight:700}
+.hero h1{font-size:clamp(34px,5vw,57px);line-height:1.4;margin:12px 0}
+.gradient-text{
+ background:linear-gradient(90deg,#a98aff,#5bd3f4,#ed91ce);
+ -webkit-background-clip:text;background-clip:text;color:transparent;
+}
+.hero p{color:var(--muted);max-width:620px}
+.primary-btn{
+ display:inline-flex;align-items:center;justify-content:center;gap:8px;
+ padding:12px 22px;border:0;border-radius:12px;
+ background:linear-gradient(110deg,#8865ed,#548eea);
+ color:white;font-weight:800;box-shadow:0 8px 25px #7557db44;
+ transition:.2s;
+}
+.primary-btn:hover{transform:translateY(-3px);filter:brightness(1.12)}
+.hero-art{
+ min-height:240px;border:1px solid var(--border);border-radius:28px;
+ background:linear-gradient(145deg,#29224d,#172a48);
+ display:grid;place-items:center;position:relative;overflow:hidden;
+}
+.hero-art:before,.hero-art:after{
+ content:"";position:absolute;border-radius:50%;filter:blur(2px);
+}
+.hero-art:before{width:190px;height:190px;background:#9875ff35;top:-60px;right:-30px}
+.hero-art:after{width:160px;height:160px;background:#52c7fa25;bottom:-70px;left:-20px}
+.brain{font-size:105px;z-index:1;filter:drop-shadow(0 10px 20px #0005)}
+.float{position:absolute;font-size:28px;z-index:2;animation:float 3s ease-in-out infinite}
+.f1{top:25px;left:45px}.f2{right:45px;bottom:30px;animation-delay:1s}.f3{left:35px;bottom:45px;animation-delay:1.5s}
+@keyframes float{50%{transform:translateY(-12px) rotate(8deg)}}
+.stats{
+ display:grid;grid-template-columns:repeat(4,1fr);gap:13px;margin:12px auto 35px;
+}
+.stat{
+ background:linear-gradient(145deg,#1b203d,#151a32);
+ border:1px solid var(--border);border-radius:17px;padding:17px;
+}
+.stat-icon{font-size:22px}
+.stat strong{display:block;font-size:25px;margin-top:3px}
+.stat span{font-size:12px;color:var(--muted)}
+.section-head{display:flex;justify-content:space-between;align-items:end;gap:15px;margin:35px 0 17px}
+.section-head h2{margin:0;font-size:23px}
+.section-head p{margin:3px 0 0;color:var(--muted);font-size:13px}
+.categories{display:flex;gap:9px;flex-wrap:wrap;margin:17px 0}
+.chip{
+ background:#191e39;color:var(--muted);border:1px solid var(--border);
+ border-radius:30px;padding:8px 15px;font-size:13px;transition:.2s;
+}
+.chip.active,.chip:hover{background:#7558c7;color:white;border-color:#9875ff}
+.tools{display:flex;gap:10px;flex-wrap:wrap;margin:18px 0}
+.tools input,.tools select{
+ background:#191e39;color:white;border:1px solid var(--border);
+ border-radius:11px;padding:11px 14px;outline:none;
+}
+.tools input{flex:1;min-width:220px}
+.tools select{min-width:145px}
+.tools input:focus,.tools select:focus{border-color:var(--purple)}
+.game-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+.game-card{
+ background:linear-gradient(145deg,#1b203c,#151a32);
+ border:1px solid var(--border);border-radius:17px;padding:16px;
+ min-height:190px;display:flex;flex-direction:column;position:relative;
+ overflow:hidden;transition:.25s;
+}
+.game-card:hover{transform:translateY(-5px);border-color:#9875ff80;box-shadow:0 12px 30px #0003}
+.game-card:after{
+ content:"";position:absolute;width:100px;height:100px;border-radius:50%;
+ background:#9875ff12;top:-45px;left:-35px;
+}
+.card-top{display:flex;justify-content:space-between;align-items:center}
+.game-icon{
+ width:43px;height:43px;border-radius:13px;display:grid;place-items:center;
+ font-size:23px;background:#9875ff20;
+}
+.level{font-size:10px;color:var(--blue);background:#52c7fa12;padding:4px 8px;border-radius:20px}
+.game-card h3{font-size:15px;margin:12px 0 2px}
+.game-card p{font-size:11px;color:var(--muted);margin:0}
+.game-card button{
+ margin-top:auto;padding:8px;border:1px solid #9875ff65;
+ background:#9875ff16;color:#c7b9ff;border-radius:9px;
+}
+.game-card button:hover{background:var(--purple);color:white}
+.empty{text-align:center;color:var(--muted);padding:35px;grid-column:1/-1}
+#gameScreen{display:none;margin:30px auto}
+#gameScreen.active{display:block}
+.game-box{
+ max-width:760px;margin:auto;background:linear-gradient(145deg,#1c2140,#151a32);
+ border:1px solid var(--border);border-radius:23px;padding:clamp(18px,4vw,35px);
+}
+.game-nav{display:flex;justify-content:space-between;align-items:center;gap:10px}
+.back-btn{background:#ffffff10;color:white;border:1px solid var(--border);padding:8px 13px;border-radius:9px}
+.bar{height:8px;background:#ffffff12;border-radius:20px;margin:20px 0;overflow:hidden}
+.bar div{height:100%;width:0;background:linear-gradient(90deg,var(--purple),var(--blue));transition:.3s}
+.round-text{font-size:12px;color:var(--muted)}
+#question{font-size:19px;font-weight:800;text-align:center;margin:20px 0}
+#memoryDisplay{
+ min-height:65px;display:grid;place-items:center;text-align:center;
+ font-size:29px;letter-spacing:5px;color:#c7b9ff;direction:ltr;
+ overflow-wrap:anywhere;
+}
+#choices{display:grid;grid-template-columns:repeat(2,1fr);gap:11px;margin:20px 0}
+#choices button{
+ background:#272d50;color:white;border:1px solid var(--border);
+ border-radius:12px;padding:13px;min-height:53px;overflow-wrap:anywhere;
+}
+#choices button:hover:not(:disabled){border-color:var(--purple);background:#37315e}
+#choices button:disabled{cursor:default;opacity:.8}
+#feedback{text-align:center;min-height:38px;font-weight:700}
+.next-btn{width:100%;margin-top:10px}
+.result-box{text-align:center;padding:15px}
+.result-box .big{font-size:65px}
+footer{border-top:1px solid var(--border);margin-top:60px;padding:28px 0;text-align:center;color:var(--muted);font-size:12px}
+footer strong{color:#c3b4ff}
+@media(max-width:900px){.game-grid{grid-template-columns:repeat(3,1fr)}}
+@media(max-width:650px){
+ header{padding:10px 4%}nav{display:none}
+ .hero{padding-top:40px}.hero-content{grid-template-columns:1fr}
+ .hero-art{min-height:170px}.brain{font-size:75px}
+ .stats{grid-template-columns:repeat(2,1fr)}
+ .game-grid{grid-template-columns:repeat(2,1fr);gap:9px}
+ .game-card{padding:12px;min-height:180px}
+ .section-head h2{font-size:19px}
+}
+@media(max-width:380px){.game-grid{grid-template-columns:1fr}}
 </style>
 </head>
 <body>
+
 <header>
-<h1>دنیای تقویت حافظه</h1>
-<p>ذهن قوی، آینده روشن</p>
-<p>یاد بگیر، تمرین کن و حافظه‌ات را به چالش بکش!</p>
-<div class="stats">
-<div class="stat">⭐ امتیاز کل: <b id="totalScore">۰</b></div>
-<div class="stat">🎮 تعداد بازی‌ها: <b id="playedCount">۰</b></div>
-<div class="stat">🏆 پاسخ‌های درست: <b id="correctCount">۰</b></div>
-</div>
+ <a class="logo" href="#">
+  <span class="logo-icon">🧠</span>
+  <span>دنیای تقویت حافظه<small>MEMORY WORLD</small></span>
+ </a>
+ <nav>
+  <a href="#home">خانه</a>
+  <a href="#games">بازی‌ها</a>
+  <a href="#about">درباره ما</a>
+ </nav>
+ <div class="header-score">⭐ <b id="topScore">۰</b></div>
 </header>
 
-<nav>
-<a href="#about">معرفی</a>
-<a href="#games">بازی‌ها</a>
-<a href="#tips">نکته‌ها</a>
-</nav>
-
-<main>
-<section class="panel" id="about">
-<h2>به دنیای تقویت حافظه خوش آمدی!</h2>
-<p>در این مجموعه ۱۰۰ بازی و تمرین فکری وجود دارد. بازی‌ها در پنج دسته قرار گرفته‌اند تا بتوانی حافظه، تمرکز، دقت و مهارت حل مسئله را تمرین کنی.</p>
-<p class="small">هر بازی شامل پنج مرحله است. برای هر پاسخ درست ۱۰ امتیاز می‌گیری. امتیازها در همین مرورگر ذخیره می‌شوند.</p>
+<section class="hero" id="home">
+ <div class="container hero-content">
+  <div>
+   <span class="eyebrow">✦ به دنیای یادگیری خوش آمدی</span>
+   <h1>ذهنت را به چالش بکش،<br><span class="gradient-text">هوشمندانه رشد کن!</span></h1>
+   <p>با ۱۰۰ بازی جذاب و آموزشی، حافظه، تمرکز و مهارت حل مسئله‌ات را تمرین کن. هر روز یک قدم به ذهنی آماده‌تر نزدیک شو.</p>
+   <a class="primary-btn" href="#games">🚀 شروع ماجراجویی</a>
+  </div>
+  <div class="hero-art">
+   <span class="float f1">✨</span><span class="float f2">🎯</span>
+   <span class="float f3">⭐</span><div class="brain">🧠</div>
+  </div>
+ </div>
 </section>
 
-<section class="panel" id="games">
-<h2>🎮 انتخاب بازی</h2>
-<div class="controls">
-<input id="search" type="search" placeholder="نام بازی را جست‌وجو کن..." oninput="renderGames()">
-<select id="category" onchange="renderGames()">
-<option value="all">همه دسته‌ها</option>
-<option value="memory">حافظه تصویری</option>
-<option value="number">حافظه عددی</option>
-<option value="focus">تمرکز و دقت</option>
-<option value="pattern">الگو و هوش</option>
-<option value="logic">سرعت عمل و حل مسئله</option>
-</select>
-<select id="difficulty" onchange="renderGames()">
-<option value="all">همه سطح‌ها</option>
-<option value="آسان">آسان</option>
-<option value="متوسط">متوسط</option>
-<option value="سخت">سخت</option>
-</select>
-</div>
-<p id="gameCount" class="small"></p>
-<div class="grid" id="gameGrid"></div>
-</section>
+<main class="container">
+ <div class="stats">
+  <div class="stat"><div class="stat-icon">🎮</div><strong>۱۰۰</strong><span>بازی آموزشی</span></div>
+  <div class="stat"><div class="stat-icon">⭐</div><strong id="score">۰</strong><span>امتیاز شما</span></div>
+  <div class="stat"><div class="stat-icon">🏆</div><strong id="played">۰</strong><span>بازی انجام‌شده</span></div>
+  <div class="stat"><div class="stat-icon">✅</div><strong id="correct">۰</strong><span>پاسخ درست</span></div>
+ </div>
 
-<section class="panel" id="playArea">
-<h2 id="gameTitle">نام بازی</h2>
-<div class="progress"><div id="progressBar"></div></div>
-<p class="small" id="roundLabel">مرحله ۱ از ۵</p>
-<div id="question"></div>
-<div id="memoryDisplay"></div>
-<div id="choices"></div>
-<div id="feedback" aria-live="polite"></div>
-<button id="nextButton" class="hidden" onclick="nextRound()">مرحله بعدی</button>
-<button onclick="closeGame()" style="background:#777">بازگشت به فهرست بازی‌ها</button>
-</section>
+ <section id="games">
+  <div class="section-head">
+   <div><h2>🎯 دنیای بازی‌ها</h2><p>بازی مورد علاقه‌ات را انتخاب کن و شروع کن</p></div>
+   <span class="eyebrow">100 GAMES</span>
+  </div>
+  <div class="categories" id="categoryButtons">
+   <button class="chip active" data-cat="all">همه بازی‌ها</button>
+   <button class="chip" data-cat="memory">🧠 حافظه تصویری</button>
+   <button class="chip" data-cat="number">🔢 حافظه عددی</button>
+   <button class="chip" data-cat="focus">🎯 تمرکز و دقت</button>
+   <button class="chip" data-cat="pattern">🧩 الگو و هوش</button>
+   <button class="chip" data-cat="logic">⚡ حل مسئله</button>
+  </div>
+  <div class="tools">
+   <input id="search" type="search" placeholder="🔍 جست‌وجوی بازی..." aria-label="جست‌وجوی بازی">
+   <select id="difficulty">
+    <option value="all">همه سطح‌ها</option>
+    <option value="آسان">آسان</option>
+    <option value="متوسط">متوسط</option>
+    <option value="سخت">سخت</option>
+   </select>
+  </div>
+  <p class="round-text" id="gameCount">۱۰۰ بازی</p>
+  <div class="game-grid" id="gameGrid"></div>
+ </section>
 
-<section class="panel" id="tips">
-<h2>💡 نکته‌های آموزشی</h2>
-<ul>
-<li>هنگام تمرین، محیطی آرام انتخاب کن.</li>
-<li>مطالب را با زبان خودت توضیح بده.</li>
-<li>تمرین کوتاه و منظم می‌تواند به یادگیری کمک کند.</li>
-<li>بین تمرین‌ها استراحت داشته باش.</li>
-<li>اشتباه کردن بخشی طبیعی از یادگیری است.</li>
-</ul>
-</section>
+ <section id="gameScreen">
+  <div class="game-box">
+   <div class="game-nav">
+    <button class="back-btn" onclick="closeGame()">← بازگشت به بازی‌ها</button>
+    <span class="round-text" id="gameCategory"></span>
+   </div>
+   <h2 id="gameTitle" style="text-align:center"></h2>
+   <div class="bar"><div id="progress"></div></div>
+   <div class="round-text" id="roundLabel">مرحله ۱ از ۵</div>
+   <div id="question"></div>
+   <div id="memoryDisplay"></div>
+   <div id="choices"></div>
+   <div id="feedback" aria-live="polite"></div>
+   <button class="primary-btn next-btn" id="nextButton" style="display:none" onclick="nextRound()">مرحله بعدی</button>
+  </div>
+ </section>
+
+ <section id="about" style="margin-top:50px">
+  <div class="section-head"><div><h2>🌟 درباره دنیای تقویت حافظه</h2><p>یادگیری با تمرین و سرگرمی</p></div></div>
+  <p style="color:var(--muted);font-size:14px">این وب‌سایت یک مجموعه آموزشی و سرگرم‌کننده برای کودکان و نوجوانان است. بازی‌ها برای تمرین حافظه، دقت، تشخیص الگو و حل مسئله طراحی شده‌اند. هدف ما ایجاد تجربه‌ای جذاب برای یادگیری است.</p>
+ </section>
 </main>
-<footer>دنیای تقویت حافظه | یادگیری با بازی و سرگرمی</footer>
+
+<footer>
+ <div class="container">
+  <strong>🧠 دنیای تقویت حافظه</strong>
+  <p>ذهن قوی، آینده روشن</p>
+  <p>یاد بگیر، تمرین کن، حافظه‌ات را به چالش بکش!</p>
+ </div>
+</footer>
 
 <script>
-const categories=[
-{key:"memory",name:"حافظه تصویری",titles:[
-"حافظه شکل‌ها","به خاطر بسپار: نمادها","حافظه رنگ‌ها","ترتیب تصویرها","شکل پنهان","ردیف نمادها","حافظه دیداری ۷","حافظه دیداری ۸","حافظه دیداری ۹","حافظه دیداری ۱۰","نشانه‌های رنگی","ترتیب شکل‌ها","حافظه دیداری ۱۳","حافظه دیداری ۱۴","حافظه دیداری ۱۵","حافظه دیداری ۱۶","حافظه دیداری ۱۷","حافظه دیداری ۱۸","حافظه دیداری ۱۹","چالش نهایی دیداری"]},
-{key:"number",name:"حافظه عددی",titles:[
-"عددهای پنهان","ترتیب اعداد","عدد معکوس","حافظه چهاررقمی","حافظه پنج‌رقمی","حافظه عددی ۶","حافظه عددی ۷","حافظه عددی ۸","حافظه عددی ۹","حافظه عددی ۱۰","زنجیره اعداد","عددهای گمشده","حافظه عددی ۱۳","حافظه عددی ۱۴","حافظه عددی ۱۵","حافظه عددی ۱۶","حافظه عددی ۱۷","حافظه عددی ۱۸","حافظه عددی ۱۹","چالش نهایی عددی"]},
-{key:"focus",name:"تمرکز و دقت",titles:[
-"شکل متفاوت","شمارش نشانه‌ها","پیدا کردن تفاوت","دقت سریع","شمارش نمادها","تمرکز رنگی","شکل متفاوت ۷","تمرکز ۸","تمرکز ۹","تمرکز ۱۰","شمارش دقیق","توجه به جزئیات","تمرکز ۱۳","تمرکز ۱۴","تمرکز ۱۵","تمرکز ۱۶","تمرکز ۱۷","تمرکز ۱۸","تمرکز ۱۹","چالش نهایی تمرکز"]},
-{key:"pattern",name:"تشخیص الگو و هوش",titles:[
-"الگوی عددی","شکل بعدی چیست؟","دنباله هوشمند","الگوی ساده","الگوی پیشرفته","هوش و الگو ۶","هوش و الگو ۷","هوش و الگو ۸","هوش و الگو ۹","هوش و الگو ۱۰","کشف قانون","دنباله گمشده","هوش و الگو ۱۳","هوش و الگو ۱۴","هوش و الگو ۱۵","هوش و الگو ۱۶","هوش و الگو ۱۷","هوش و الگو ۱۸","هوش و الگو ۱۹","چالش نهایی الگو"]},
-{key:"logic",name:"حل مسئله و سرعت عمل",titles:[
-"محاسبه سریع","جمع هوشمند","تفریق سریع","مقایسه عددها","بزرگ‌ترین عدد","کوچک‌ترین عدد","حل مسئله ۷","حل مسئله ۸","حل مسئله ۹","حل مسئله ۱۰","محاسبه ذهنی","مسئله کوتاه","حل مسئله ۱۳","حل مسئله ۱۴","حل مسئله ۱۵","حل مسئله ۱۶","حل مسئله ۱۷","حل مسئله ۱۸","حل مسئله ۱۹","چالش نهایی هوش"]}
+const groups=[
+ {id:"memory",name:"حافظه تصویری",icon:"🧠",titles:["حافظه شکل‌ها","به خاطر بسپار","حافظه رنگ‌ها","ترتیب نمادها","حافظه دیداری ۵","حافظه دیداری ۶","حافظه دیداری ۷","حافظه دیداری ۸","حافظه دیداری ۹","حافظه دیداری ۱۰","نشانه‌های رنگی","ترتیب شکل‌ها","حافظه دیداری ۱۳","حافظه دیداری ۱۴","حافظه دیداری ۱۵","حافظه دیداری ۱۶","حافظه دیداری ۱۷","حافظه دیداری ۱۸","حافظه دیداری ۱۹","چالش نهایی دیداری"],types:["symbols","words","colors","symbols","words"]},
+ {id:"number",name:"حافظه عددی",icon:"🔢",titles:["عددهای پنهان","ترتیب اعداد","عدد معکوس","حافظه چهاررقمی","حافظه پنج‌رقمی","حافظه عددی ۶","حافظه عددی ۷","حافظه عددی ۸","حافظه عددی ۹","حافظه عددی ۱۰","زنجیره اعداد","عددهای گمشده","حافظه عددی ۱۳","حافظه عددی ۱۴","حافظه عددی ۱۵","حافظه عددی ۱۶","حافظه عددی ۱۷","حافظه عددی ۱۸","حافظه عددی ۱۹","چالش نهایی عددی"],types:["digits","reverse","digits","reverse","digits"]},
+ {id:"focus",name:"تمرکز و دقت",icon:"🎯",titles:["شکل متفاوت","شمارش نشانه‌ها","پیدا کردن تفاوت","دقت سریع","شمارش نمادها","تمرکز رنگی","تمرکز ۷","تمرکز ۸","تمرکز ۹","تمرکز ۱۰","شمارش دقیق","توجه به جزئیات","تمرکز ۱۳","تمرکز ۱۴","تمرکز ۱۵","تمرکز ۱۶","تمرکز ۱۷","تمرکز ۱۸","تمرکز ۱۹","چالش نهایی تمرکز"],types:["odd","count","odd","count","odd"]},
+ {id:"pattern",name:"الگو و هوش",icon:"🧩",titles:["الگوی عددی","شکل بعدی چیست؟","دنباله هوشمند","الگوی ساده","الگوی پیشرفته","هوش و الگو ۶","هوش و الگو ۷","هوش و الگو ۸","هوش و الگو ۹","هوش و الگو ۱۰","کشف قانون","دنباله گمشده","هوش و الگو ۱۳","هوش و الگو ۱۴","هوش و الگو ۱۵","هوش و الگو ۱۶","هوش و الگو ۱۷","هوش و الگو ۱۸","هوش و الگو ۱۹","چالش نهایی الگو"],types:["pattern","shape","pattern","shape","pattern"]},
+ {id:"logic",name:"حل مسئله",icon:"⚡",titles:["محاسبه سریع","جمع هوشمند","تفریق سریع","مقایسه عددها","بزرگ‌ترین عدد","کوچک‌ترین عدد","حل مسئله ۷","حل مسئله ۸","حل مسئله ۹","حل مسئله ۱۰","محاسبه ذهنی","مسئله کوتاه","حل مسئله ۱۳","حل مسئله ۱۴","حل مسئله ۱۵","حل مسئله ۱۶","حل مسئله ۱۷","حل مسئله ۱۸","حل مسئله ۱۹","چالش نهایی هوش"],types:["math","largest","math","largest","math"]}
 ];
-const types=["digits","reverse","words","odd","math","pattern","count","shape","colors","largest"];
-const typeNames=["حافظه عددی","ترتیب معکوس","حافظه واژه‌ها","تشخیص نماد","محاسبه","الگویابی","شمارش","ترتیب شکل‌ها","حافظه رنگی","مقایسه"];
-const difficulties=["آسان","متوسط","سخت"];
+const levels=["آسان","متوسط","سخت"];
 let games=[];
-categories.forEach(cat=>cat.titles.forEach((title,i)=>{
-games.push({id:games.length+1,title,category:cat.key,categoryName:cat.name,type:types[(i+categories.indexOf(cat)*3)%10],difficulty:difficulties[i%3]});
-}));
+groups.forEach(g=>g.titles.forEach((title,i)=>games.push({
+ id:games.length+1,title,category:g.id,categoryName:g.name,
+ icon:g.icon,type:g.types[i%g.types.length],level:levels[i%3]
+})));
 
+const symbols=["★","●","▲","◆","♥","☀","✿","■"];
+const words=["کتاب","باران","درخت","پنجره","ستاره","دریا","مداد","پرنده","گل","خورشید","مدرسه","ماه"];
+const colors=["قرمز","آبی","سبز","زرد","بنفش","نارنجی"];
 const fa=n=>String(n).replace(/\d/g,d=>"۰۱۲۳۴۵۶۷۸۹"[d]);
 const rand=(a,b)=>Math.floor(Math.random()*(b-a+1))+a;
 const shuffle=a=>[...a].sort(()=>Math.random()-.5);
-const words=["کتاب","باران","درخت","پنجره","ستاره","دریا","مداد","پرنده","گل","خورشید","مدرسه","ماه"];
-const symbols=["★","●","▲","◆","♥","☀","✿","■"];
-const colors=["قرمز","آبی","سبز","زرد","بنفش","نارنجی"];
-let currentGame=null,round=0,score=0,correct=0,challenge=null,locked=false,timer=null;
-let stats={total:0,played:0,correct:0,completed:{}};
-try{stats=JSON.parse(localStorage.getItem("memoryWorldStats"))||stats}catch(e){}
-function saveStats(){try{localStorage.setItem("memoryWorldStats",JSON.stringify(stats))}catch(e){}updateStats()}
+
+let stats={total:0,played:0,correct:0};
+try{stats=JSON.parse(localStorage.getItem("mw-stats"))||stats}catch(e){}
+let selectedCategory="all",currentGame=null,round=0,gameScore=0,correctThisGame=0,challenge=null,locked=false,timer=null;
+
+function save(){
+ try{localStorage.setItem("mw-stats",JSON.stringify(stats))}catch(e){}
+ updateStats();
+}
 function updateStats(){
-document.getElementById("totalScore").textContent=fa(stats.total);
-document.getElementById("playedCount").textContent=fa(stats.played);
-document.getElementById("correctCount").textContent=fa(stats.correct);
+ document.getElementById("score").textContent=fa(stats.total);
+ document.getElementById("topScore").textContent=fa(stats.total);
+ document.getElementById("played").textContent=fa(stats.played);
+ document.getElementById("correct").textContent=fa(stats.correct);
 }
 function renderGames(){
-const q=document.getElementById("search").value.trim().toLowerCase();
-const c=document.getElementById("category").value;
-const d=document.getElementById("difficulty").value;
-const filtered=games.filter(g=>(c==="all"||g.category===c)&&(d==="all"||g.difficulty===d)&&g.title.toLowerCase().includes(q));
-document.getElementById("gameCount").textContent=fa(filtered.length)+" بازی از ۱۰۰ بازی";
-document.getElementById("gameGrid").innerHTML=filtered.map(g=>`
-<article class="game-card">
-<span class="tag">${g.categoryName} | ${g.difficulty}</span>
-<h3>${fa(g.id)}. ${g.title}</h3>
-<p>نوع تمرین: ${typeNames[types.indexOf(g.type)]}</p>
-<button onclick="startGame(${g.id})">شروع بازی</button>
-</article>`).join("")||"<p>بازی‌ای پیدا نشد.</p>";
+ const query=document.getElementById("search").value.trim().toLowerCase();
+ const difficulty=document.getElementById("difficulty").value;
+ const filtered=games.filter(g=>
+ (selectedCategory==="all"||g.category===selectedCategory)&&
+ (difficulty==="all"||g.level===difficulty)&&
+ g.title.toLowerCase().includes(query)
+ );
+ document.getElementById("gameCount").textContent=fa(filtered.length)+" بازی پیدا شد";
+ const grid=document.getElementById("gameGrid");
+ grid.innerHTML="";
+ if(!filtered.length){grid.innerHTML='<div class="empty">بازی موردنظر پیدا نشد. عبارت دیگری جست‌وجو کن.</div>';return}
+ filtered.forEach(g=>{
+  const card=document.createElement("article");
+  card.className="game-card";
+  card.innerHTML=`
+   <div class="card-top"><span class="game-icon">${g.icon}</span><span class="level">${g.level}</span></div>
+   <h3>${fa(g.id)}. ${g.title}</h3>
+   <p>${g.categoryName} · پنج مرحله</p>
+   <button>▶ شروع بازی</button>`;
+  card.querySelector("button").onclick=()=>startGame(g.id);
+  grid.appendChild(card);
+ });
 }
-function makeOptions(answer,type){
-let arr=[String(answer)];
-while(arr.length<4){
-let v;
-if(["digits","reverse","colors"].includes(type)){
-v=String(answer).split("");
-if(v.length>1){let i=rand(0,v.length-1);v[i]=type==="colors"?colors[rand(0,5)]:String(rand(0,9));}
-v=v.join("");
-}else if(type==="words"){
-let a=String(answer).split("، ");
-v=shuffle(a).join("، ");
-if(v===answer)v=a.reverse().join("، ");
-}else if(type==="odd"||type==="shape"){
-v=symbols[rand(0,symbols.length-1)];
-}else{v=String(Number(answer)+rand(-9,9));}
-if(!arr.includes(v)&&v!==String(answer))arr.push(v);
-}
-return shuffle(arr);
-}
+document.getElementById("categoryButtons").addEventListener("click",e=>{
+ const btn=e.target.closest("button[data-cat]");if(!btn)return;
+ selectedCategory=btn.dataset.cat;
+ document.querySelectorAll(".chip").forEach(b=>b.classList.toggle("active",b===btn));
+ renderGames();
+});
+document.getElementById("search").addEventListener("input",renderGames);
+document.getElementById("difficulty").addEventListener("change",renderGames);
+
 function makeChallenge(type,level){
-let length=level===0?4:level===1?5:6;
-let answer,question,display="",hideMs=0;
-if(type==="digits"||type==="reverse"){
-let seq=Array.from({length},()=>rand(0,9)).join("");
-answer=type==="reverse"?seq.split("").reverse().join(""):seq;
-question=type==="reverse"?"عددها را به خاطر بسپار و سپس از آخر به اول وارد کن.":"عددها را به خاطر بسپار و سپس همان ترتیب را انتخاب کن.";
-display=seq;hideMs=3000;
-}else if(type==="words"){
-let arr=shuffle(words).slice(0,length);answer=arr.join("، ");
-question="واژه‌ها را به خاطر بسپار و سپس ترتیب درست را انتخاب کن.";
-display=arr.join(" | ");hideMs=3500;
-}else if(type==="odd"){
-let common=symbols[rand(0,7)],odd=symbols.filter(x=>x!==common)[rand(0,6)];
-let arr=Array(5).fill(common);arr[rand(0,4)]=odd;
-answer=odd;question="کدام نماد فقط یک بار دیده می‌شود؟";display=arr.join("   ");
-}else if(type==="math"){
-let a=rand(3,12+level*5),b=rand(2,9+level*3),op=rand(0,1);
-answer=op?a-b:a+b;question=`حاصل این عبارت چیست؟  ${a} ${op?"−":"+"} ${b}`;
-}else if(type==="pattern"){
-let start=rand(1,10),step=rand(2,5+level*3),arr=[0,1,2,3].map(i=>start+i*step);
-answer=start+4*step;question="عدد بعدی این دنباله چیست؟";display=arr.join(" ، ")+" ، ؟";
-}else if(type==="count"){
-let target=symbols[rand(0,7)],arr=Array.from({length:12+level*4},()=>symbols[rand(0,7)]);
-let count=rand(2,5+level);for(let i=0;i<count;i++)arr[i]=target;
-answer=count;question=`چند بار نماد ${target} را می‌بینی؟`;display=shuffle(arr).join("  ");
-}else if(type==="shape"){
-let arr=["▲","●","■"];let idx=rand(0,2);
-let seq=Array.from({length:5},(_,i)=>arr[(idx+i)%3]);
-answer=arr[(idx+5)%3];question="شکل بعدی در این الگو کدام است؟";display=seq.join("  ")+"  ؟";
-}else if(type==="colors"){
-let arr=shuffle(colors).slice(0,length);answer=arr.join("، ");
-question="رنگ‌ها را به همان ترتیب به خاطر بسپار.";display=arr.join(" | ");hideMs=3500;
-}else{
-let arr=Array.from({length:4+level},()=>rand(5,70));
-answer=Math.max(...arr);question="بزرگ‌ترین عدد کدام است؟";display=arr.join(" ، ");
+ const len=level+4;
+ let answer,question,display="",hide=0;
+ if(type==="digits"||type==="reverse"){
+  display=Array.from({length:len},()=>rand(0,9)).join("");
+  answer=type==="reverse"?display.split("").reverse().join(""):display;
+  question=type==="reverse"?"عددها را به خاطر بسپار و سپس از آخر به اول انتخاب کن.":"عددها را به خاطر بسپار و سپس همان ترتیب را انتخاب کن.";
+  hide=3000;
+ }else if(type==="words"||type==="colors"||type==="symbols"){
+  let source=type==="words"?words:type==="colors"?colors:symbols;
+  let arr=shuffle(source).slice(0,len);
+  display=arr.join("  ·  ");answer=arr.join("، ");
+  question="موارد را به خاطر بسپار و سپس ترتیب درست را انتخاب کن.";hide=3500;
+ }else if(type==="odd"){
+  let common=symbols[rand(0,7)],odd=symbols.filter(x=>x!==common)[rand(0,6)];
+  let arr=Array(8+level*2).fill(common);arr[rand(0,arr.length-1)]=odd;
+  display=shuffle(arr).join("  ");answer=odd;
+  question="کدام نماد فقط یک بار دیده می‌شود؟";
+ }else if(type==="count"){
+  let target=symbols[rand(0,7)],arr=Array.from({length:12+level*3},()=>symbols[rand(0,7)]);
+  let count=rand(2,5+level);
+  for(let i=0;i<count;i++)arr[i]=target;
+  display=shuffle(arr).join("  ");answer=String(count);
+  question="نماد "+target+" چند بار تکرار شده است؟";
+ }else if(type==="math"){
+  let a=rand(5,15+level*5),b=rand(2,10+level*3),op=rand(0,1);
+  answer=String(op?a-b:a+b);question="حاصل عبارت زیر چیست؟";
+  display=a+" "+(op?"−":"+")+" "+b;
+ }else if(type==="pattern"){
+  let start=rand(1,10),step=rand(2,5+level*2),arr=[0,1,2,3].map(i=>start+i*step);
+  answer=String(start+4*step);display=arr.join(" ، ")+" ، ؟";
+  question="عدد بعدی این دنباله چیست؟";
+ }else if(type==="shape"){
+  let shapes=["▲","●","■"],idx=rand(0,2);
+  let arr=Array.from({length:5},(_,i)=>shapes[(idx+i)%3]);
+  answer=shapes[(idx+5)%3];display=arr.join("  ")+"  ؟";
+  question="شکل بعدی در این الگو کدام است؟";
+ }else{
+  let arr=Array.from({length:5+level},()=>rand(5,80));
+  answer=String(Math.max(...arr));display=arr.join(" ، ");
+  question="بزرگ‌ترین عدد کدام است؟";
+ }
+ return {answer:String(answer),question,display,hide};
 }
-return {question,display,hideMs,answer:String(answer),choices:makeOptions(String(answer),type)};
+function optionsFor(ch){
+ let a=[ch.answer],ans=ch.answer;
+ while(a.length<4){
+  let v;
+  if(/^\d+$/.test(ans)){
+   v=String(Number(ans)+rand(-9,9));
+  }else if(ans.includes("،")){
+   let parts=ans.split("، ");v=shuffle(parts).join("، ");
+   if(v===ans)v=shuffle([...parts,"گل"]).slice(0,parts.length).join("، ");
+  }else{
+   v=symbols[rand(0,7)];
+  }
+  if(!a.includes(v))a.push(v);
+ }
+ return shuffle(a);
 }
 function startGame(id){
-currentGame=games.find(g=>g.id===id);round=0;score=0;correct=0;
-document.getElementById("playArea").classList.add("active");
-document.getElementById("gameTitle").textContent=currentGame.title;
-document.getElementById("playArea").scrollIntoView({behavior:"smooth"});
-nextRound();
+ currentGame=games.find(g=>g.id===id);
+ round=0;gameScore=0;correctThisGame=0;
+ document.getElementById("gameScreen").classList.add("active");
+ document.getElementById("gameTitle").textContent=currentGame.title;
+ document.getElementById("gameCategory").textContent=currentGame.categoryName;
+ document.getElementById("gameScreen").scrollIntoView({behavior:"smooth"});
+ nextRound();
 }
 function nextRound(){
-if(timer)clearTimeout(timer);
-if(round>=5){finishGame();return;}
-round++;locked=false;
-document.getElementById("roundLabel").textContent="مرحله "+fa(round)+" از ۵";
-document.getElementById("progressBar").style.width=((round-1)/5*100)+"%";
-document.getElementById("feedback").textContent="";
-document.getElementById("nextButton").classList.add("hidden");
-challenge=makeChallenge(currentGame.type,Math.min(2,Math.floor((round-1)/2)));
-document.getElementById("question").textContent=challenge.question;
-const display=document.getElementById("memoryDisplay");
-display.textContent=challenge.display;
-const choices=document.getElementById("choices");choices.innerHTML="";
-function showChoices(){
-display.textContent=challenge.hideMs?"حالا پاسخ را انتخاب کن":"";
-challenge.choices.forEach(choice=>{
-let b=document.createElement("button");b.textContent=choice;b.onclick=()=>chooseAnswer(choice,b);choices.appendChild(b);
-});
-}
-if(challenge.hideMs){
-choices.innerHTML="<p class='small'>چند لحظه فرصت داری تا به خاطر بسپاری...</p>";
-timer=setTimeout(()=>{if(!locked)showChoices()},challenge.hideMs);
-}else showChoices();
+ if(timer)clearTimeout(timer);
+ if(round>=5){finishGame();return}
+ round++;locked=false;
+ document.getElementById("roundLabel").textContent="مرحله "+fa(round)+" از ۵";
+ document.getElementById("progress").style.width=((round-1)*20)+"%";
+ document.getElementById("feedback").textContent="";
+ document.getElementById("nextButton").style.display="none";
+ challenge=makeChallenge(currentGame.type,Math.min(2,Math.floor((round-1)/2)));
+ document.getElementById("question").textContent=challenge.question;
+ document.getElementById("memoryDisplay").textContent=challenge.display;
+ const choices=document.getElementById("choices");choices.innerHTML="";
+ function showChoices(){
+  document.getElementById("memoryDisplay").textContent="";
+  choices.innerHTML="";
+  optionsFor(challenge).forEach(v=>{
+   const b=document.createElement("button");b.textContent=v;
+   b.onclick=()=>chooseAnswer(v,b);choices.appendChild(b);
+  });
+ }
+ if(challenge.hide){
+  choices.innerHTML='<p class="round-text" style="grid-column:1/-1;text-align:center">با دقت نگاه کن؛ چند لحظه دیگر پاسخ بده...</p>';
+  timer=setTimeout(()=>{if(!locked)showChoices()},challenge.hide);
+ }else showChoices();
 }
 function chooseAnswer(value,button){
-if(locked)return;locked=true;
-const correctAnswer=value===challenge.answer;
-document.querySelectorAll("#choices button").forEach(b=>{b.disabled=true;if(b.textContent===challenge.answer)b.style.background="#23845b";});
-if(correctAnswer){
-score+=10;correct++;stats.total+=10;stats.correct++;document.getElementById("feedback").textContent="آفرین! پاسخ درست بود. ⭐";
-}else{
-button.style.background="#b44b58";
-document.getElementById("feedback").textContent="این بار درست نبود. پاسخ درست: "+challenge.answer;
-}
-saveStats();
-document.getElementById("nextButton").classList.remove("hidden");
-document.getElementById("nextButton").textContent=round===5?"دیدن نتیجه":"مرحله بعدی";
-document.getElementById("progressBar").style.width=(round/5*100)+"%";
+ if(locked)return;locked=true;
+ const good=value===challenge.answer;
+ document.querySelectorAll("#choices button").forEach(b=>{
+  b.disabled=true;
+  if(b.textContent===challenge.answer)b.style.background="#17694f";
+ });
+ if(good){
+  gameScore+=10;correctThisGame++;stats.total+=10;stats.correct++;
+  document.getElementById("feedback").textContent="آفرین! پاسخ درست بود ⭐";
+ }else{
+  button.style.background="#803c59";
+  document.getElementById("feedback").textContent="پاسخ درست: "+challenge.answer;
+ }
+ save();
+ document.getElementById("progress").style.width=(round*20)+"%";
+ document.getElementById("nextButton").style.display="block";
+ document.getElementById("nextButton").textContent=round===5?"🏆 مشاهده نتیجه":"مرحله بعدی ←";
 }
 function finishGame(){
-stats.played++;
-stats.completed[currentGame.id]=true;
-saveStats();
-document.getElementById("roundLabel").textContent="بازی تمام شد!";
-document.getElementById("question").textContent="امتیاز این بازی: "+fa(score)+" از ۵۰";
-document.getElementById("memoryDisplay").textContent="🏆";
-document.getElementById("choices").innerHTML="<p>تعداد پاسخ‌های درست: "+fa(correct)+" از ۵</p><p>می‌توانی دوباره بازی کنی یا بازی دیگری انتخاب کنی.</p>";
-document.getElementById("feedback").textContent="خسته نباشی!";
-document.getElementById("nextButton").textContent="بازی دوباره";
-document.getElementById("nextButton").classList.remove("hidden");
-document.getElementById("nextButton").onclick=()=>startGame(currentGame.id);
+ stats.played++;save();
+ document.getElementById("roundLabel").textContent="پایان بازی";
+ document.getElementById("progress").style.width="100%";
+ document.getElementById("question").innerHTML=
+ `<div class="result-box"><div class="big">🏆</div><h2>آفرین! بازی تمام شد</h2>
+ <p>امتیاز تو: <strong>${fa(gameScore)}</strong> از ۵۰</p>
+ <p>پاسخ درست: ${fa(correctThisGame)} از ۵</p></div>`;
+ document.getElementById("memoryDisplay").textContent="";
+ document.getElementById("choices").innerHTML="";
+ document.getElementById("feedback").textContent="برای تمرین بیشتر می‌توانی دوباره بازی کنی.";
+ document.getElementById("nextButton").textContent="🔄 بازی دوباره";
+ document.getElementById("nextButton").style.display="block";
+ document.getElementById("nextButton").onclick=()=>startGame(currentGame.id);
 }
 function closeGame(){
-if(timer)clearTimeout(timer);
-document.getElementById("playArea").classList.remove("active");
-document.getElementById("games").scrollIntoView({behavior:"smooth"});
-document.getElementById("nextButton").onclick=nextRound;
+ if(timer)clearTimeout(timer);
+ document.getElementById("gameScreen").classList.remove("active");
+ document.getElementById("nextButton").onclick=nextRound;
+ document.getElementById("games").scrollIntoView({behavior:"smooth"});
 }
 updateStats();renderGames();
 </script>

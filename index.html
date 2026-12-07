@@ -1,1 +1,225 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>دنیای تقویت حافظه</title>
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: Tahoma, Arial, sans-serif;
+      background: #f4f3fb;
+      color: #24213b;
+      line-height: 1.9;
+    }
+    header {
+      background: linear-gradient(135deg, #24204b, #6554a4);
+      color: white;
+      text-align: center;
+      padding: 45px 20px;
+    }
+    header h1 { font-size: 32px; margin: 0; }
+    header p { margin: 8px 0 0; }
+    nav {
+      background: white;
+      padding: 13px;
+      text-align: center;
+      box-shadow: 0 2px 8px #0001;
+    }
+    nav a {
+      color: #51418b;
+      text-decoration: none;
+      margin: 0 12px;
+      font-weight: bold;
+    }
+    main { max-width: 950px; margin: auto; padding: 25px 16px; }
+    section {
+      background: white;
+      border-radius: 16px;
+      padding: 22px;
+      margin: 20px 0;
+      box-shadow: 0 4px 15px #29204b12;
+    }
+    h2 { color: #51418b; }
+    .game {
+      background: #f0edfa;
+      border-radius: 12px;
+      padding: 16px;
+      margin-top: 15px;
+    }
+    button {
+      background: #5b4a9b;
+      color: white;
+      border: 0;
+      border-radius: 9px;
+      padding: 11px 20px;
+      font-size: 16px;
+      cursor: pointer;
+      margin: 5px;
+    }
+    button:hover { background: #392e70; }
+    #sequence {
+      font-size: 28px;
+      font-weight: bold;
+      letter-spacing: 8px;
+      color: #51418b;
+      min-height: 45px;
+    }
+    input {
+      padding: 10px;
+      border: 1px solid #bbb;
+      border-radius: 8px;
+      font-size: 17px;
+      width: 150px;
+      text-align: center;
+    }
+    footer {
+      text-align: center;
+      padding: 20px;
+      background: #24204b;
+      color: white;
+    }
+  </style>
+</head>
+<body>
 
+<header>
+  <h1>دنیای تقویت حافظه</h1>
+  <p>ذهن قوی، آینده روشن</p>
+  <p>یاد بگیر، تمرین کن و حافظه‌ات را به چالش بکش!</p>
+</header>
+
+<nav>
+  <a href="#about">درباره ما</a>
+  <a href="#games">بازی‌ها</a>
+  <a href="#tips">نکته‌های آموزشی</a>
+</nav>
+
+<main>
+  <section id="about">
+    <h2>به دنیای تقویت حافظه خوش آمدید!</h2>
+    <p>
+      اینجا می‌توانی با بازی‌ها و تمرین‌های فکری، حافظه و تمرکز خودت را
+      به شکل سرگرم‌کننده تمرین کنی. این وب‌سایت برای یادگیری و سرگرمی
+      کودکان و نوجوانان طراحی شده است.
+    </p>
+  </section>
+
+  <section id="games">
+    <h2>بازی‌های تقویت حافظه</h2>
+
+    <div class="game">
+      <h3>بازی اول: به خاطر بسپار!</h3>
+      <p>به عددها نگاه کن، آن‌ها را به خاطر بسپار و سپس وارد کن.</p>
+      <div id="sequence">؟</div>
+      <button onclick="showNumbers()">شروع بازی</button>
+      <br>
+      <input id="answer" placeholder="عددها را بنویس">
+      <button onclick="checkNumbers()">بررسی پاسخ</button>
+      <p id="result"></p>
+    </div>
+
+    <div class="game">
+      <h3>بازی دوم: جفت‌یابی</h3>
+      <p>دو کارت را انتخاب کن و جای شکل‌های یکسان را پیدا کن.</p>
+      <div id="cards" style="display:grid;grid-template-columns:repeat(4,1fr);gap:10px;"></div>
+      <p id="matchResult"></p>
+      <button onclick="startCards()">شروع دوباره</button>
+    </div>
+  </section>
+
+  <section id="tips">
+    <h2>نکته‌های آموزشی</h2>
+    <ul>
+      <li>هنگام مطالعه، عوامل حواس‌پرتی را کمتر کن.</li>
+      <li>مطالب را با زبان خودت توضیح بده.</li>
+      <li>بین زمان‌های مطالعه استراحت کوتاه داشته باش.</li>
+      <li>خواب کافی به یادگیری و حافظه کمک می‌کند.</li>
+    </ul>
+  </section>
+</main>
+
+<footer>
+  <p>دنیای تقویت حافظه | یادگیری با بازی و سرگرمی</p>
+</footer>
+
+<script>
+  let currentNumbers = "";
+
+  function showNumbers() {
+    currentNumbers = String(Math.floor(1000 + Math.random() * 9000));
+    document.getElementById("sequence").textContent = currentNumbers;
+    document.getElementById("result").textContent = "عددها را به خاطر بسپار...";
+    document.getElementById("answer").value = "";
+    setTimeout(() => {
+      document.getElementById("sequence").textContent = "؟ ؟ ؟ ؟";
+      document.getElementById("result").textContent = "حالا عددها را وارد کن.";
+    }, 3000);
+  }
+
+  function checkNumbers() {
+    const answer = document.getElementById("answer").value.trim();
+    document.getElementById("result").textContent =
+      answer === currentNumbers ? "آفرین! پاسخ درست بود." : "این بار درست نبود؛ دوباره تلاش کن!";
+  }
+
+  const symbols = ["★", "●", "▲", "◆", "♥", "☀", "★", "●", "▲", "◆", "♥", "☀"];
+  let firstCard = null;
+  let lockCards = false;
+  let matched = 0;
+
+  function startCards() {
+    const shuffled = [...symbols].sort(() => Math.random() - 0.5);
+    const container = document.getElementById("cards");
+    container.innerHTML = "";
+    firstCard = null;
+    lockCards = false;
+    matched = 0;
+    document.getElementById("matchResult").textContent = "";
+
+    shuffled.forEach(symbol => {
+      const card = document.createElement("button");
+      card.textContent = "؟";
+      card.dataset.symbol = symbol;
+      card.style.fontSize = "25px";
+      card.style.minHeight = "65px";
+      card.onclick = () => flipCard(card);
+      container.appendChild(card);
+    });
+  }
+
+  function flipCard(card) {
+    if (lockCards || card.dataset.done || card === firstCard) return;
+    card.textContent = card.dataset.symbol;
+
+    if (!firstCard) {
+      firstCard = card;
+      return;
+    }
+
+    if (firstCard.dataset.symbol === card.dataset.symbol) {
+      firstCard.dataset.done = "yes";
+      card.dataset.done = "yes";
+      firstCard = null;
+      matched += 2;
+      if (matched === symbols.length) {
+        document.getElementById("matchResult").textContent = "آفرین! همه جفت‌ها را پیدا کردی.";
+      }
+    } else {
+      lockCards = true;
+      const previous = firstCard;
+      firstCard = null;
+      setTimeout(() => {
+        previous.textContent = "؟";
+        card.textContent = "؟";
+        lockCards = false;
+      }, 800);
+    }
+  }
+
+  startCards();
+</script>
+
+</body>
+</html>
